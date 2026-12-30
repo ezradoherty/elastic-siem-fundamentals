@@ -4,9 +4,9 @@ University coursework in a controlled lab environment. I practiced SIEM fundamen
 
 ## Dashboard
 
-![Kibana dashboard with an event timeline and top destination IPs](dashboard.png)
+![Kibana dashboard with an event timeline and top destination IPs](dashboard-full.png)
 
-Events over time and top destination IPs, starting September 14, 2026. Internal addresses are masked. Routine multicast DNS traffic (224.0.0.251 and ff02::fb) makes up over half of the destinations.
+Events over time and top destination IPs, starting September 14, 2026. Routine multicast DNS traffic (224.0.0.251 and ff02::fb) makes up over half of the destinations.
 
 ## Event codes
 
@@ -24,6 +24,14 @@ Kibana Query Language (KQL) against the `winlogbeat-*` index pattern, September 
 | `event.code: "4104"` | 13,241 | Matches the event code field only |
 
 The free-text search also matches "4104" in other fields, so the field-scoped query is more precise.
+
+![Discover search for event.code 4104 with 13,241 hits](search-event-code-4104.png)
+
+Field-scoped search: `event.code: "4104"`.
+
+![Discover free-text search for 4104 with 13,441 hits](search-free-text-4104.png)
+
+Free-text search: `4104`.
 
 Lens settings for the event-code ranking:
 
